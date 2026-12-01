@@ -1,0 +1,186 @@
+For Delhi University B.Sc. (H) Computer Science (DSC01 – Object Oriented Programming using Python, NEP UGCF 2022) practical exams, examiners typically ask questions directly tied to the 5 units in your syllabus and the logic behind your 15 practical programs.
+
+Below is a unit-wise list of high-yield viva questions and crisp answers tailored specifically to your PDF syllabus.
+
+Unit 1 & 2: Basics, Control Flow & Functions (Practicals 1–4)
+Why is Python called an interpreted and dynamically typed language?
+
+Interpreted: Code is executed line-by-line by the Python Virtual Machine (PVM) via bytecode without a separate compilation step by the user.
+
+Dynamically typed: You do not declare variable types explicitly; the type is determined at runtime based on the assigned value.
+
+What is the difference between / and //, and what does ** do?
+
+/ performs floating-point division (5 / 2 = 2.5), // performs floor/integer division (5 // 2 = 2), and ** is the exponentiation operator (2 ** 3 = 8).
+
+In Practical 1 (Quadratic Equation), why did we use the cmath module instead of math?
+
+When the discriminant 
+𝑏
+2
+−
+4
+𝑎
+𝑐
+<
+0
+b 
+2
+ −4ac<0, math.sqrt() raises a ValueError because it only handles real numbers. cmath.sqrt() handles negative numbers and returns complex roots.
+
+In Practical 2 (Prime Numbers), why do we only check divisors up to 
+𝑛
+n
+
+​
+ ?
+
+If a number 
+𝑛
+n has a factor greater than 
+𝑛
+n
+
+​
+ , its corresponding pair factor must be smaller than 
+𝑛
+n
+
+​
+ . Checking up to 
+𝑛
+n
+
+​
+  reduces time complexity from 
+𝑂
+(
+𝑛
+)
+O(n) to 
+𝑂
+(
+𝑛
+)
+O( 
+n
+
+​
+ ).
+
+What is a Boolean function (mentioned explicitly in Unit 2 of your syllabus)?
+
+A function that returns either True or False (e.g., is_prime(n) in Practical 2).
+
+Differentiate between break, continue, and pass.
+
+break terminates the loop immediately; continue skips the current iteration and jumps to the next; pass is a null statement used as a syntactic placeholder.
+
+What is the difference between parameters and arguments, and fruitful vs. void functions?
+
+Parameters are variables listed in the function definition; arguments are the actual values passed during the function call.
+
+Fruitful functions return a value using return; void functions perform an action without returning a value (implicitly returning None).
+
+Unit 3: Strings, Lists, Tuples & Dictionaries (Practicals 5–8, 10–11)
+Why are strings and tuples called immutable, whereas lists and dictionaries are mutable?
+
+Immutable objects cannot be modified in place after creation (e.g., s[0] = 'A' or t1[0] = 99 raises a TypeError). Any string operation like replace() returns a new string.
+
+Mutable objects allow in-place modification (adding, updating, or deleting elements) without changing their memory address (id()).
+
+In Practical 7, what is the difference between str.find() and str.index()?
+
+Both return the lowest index of a substring, but find() returns -1 if the substring is not found, whereas index() raises a ValueError.
+
+In Practical 8, why did we check not isinstance(item, bool) alongside isinstance(item, int)?
+
+In Python, bool is a subclass of int (True == 1, False == 0). Without excluding bool, False would pass item % 2 == 0 and add 0 to the list.
+
+What is list comprehension (Practical 8b), and why is it preferred over a standard for loop?
+
+It is a concise, single-line syntax ([expr for item in iterable if condition]) for creating lists. It is more readable and executes slightly faster in Python because iteration happens at C speed inside the interpreter.
+
+In Practical 11, how do you create a tuple with a single element?
+
+You must include a trailing comma: t = (5,). Writing t = (5) creates an int, not a tuple.
+
+Why can a tuple be used as a dictionary key, while a list cannot?
+
+Dictionary keys must be hashable (immutable). Since tuples (containing immutable elements) cannot change, their hash value remains constant, whereas lists are mutable and unhashable.
+
+In Practical 9b, why is dict.get(ch, 0) + 1 safer than dict[ch] + 1?
+
+Accessing a missing key via dict[ch] raises a KeyError, whereas dict.get(ch, 0) safely returns the default value 0 if the key does not exist yet.
+
+Unit 4: Object-Oriented Programming (Practicals 12–14)
+Differentiate between class variables and instance variables (Practical 12).
+
+Class variables (like Employee.count) are defined inside the class but outside methods, and are shared across all instances of that class.
+
+Instance variables (like self.name, self.basic) are prefixed with self inside __init__ and belong uniquely to each object.
+
+What is the role of self in Python methods?
+
+self refers to the current calling instance of the class. Python automatically passes the object reference as the first argument when calling an instance method.
+
+What are __init__, __str__, and __del__ called, and when are they invoked?
+
+They are dunder (magic) methods:
+
+__init__: Initializer/constructor, called automatically when a new object is instantiated.
+
+__str__: Returns a human-readable string representation of the object; invoked when print(obj) or str(obj) is called.
+
+__del__: Destructor, called when an object's reference count drops to zero and it is garbage-collected.
+
+Why couldn't we name the classes literally 2DPoint and 3DPoint (Practicals 13–14)?
+
+Python identifier rules forbid variable or class names from starting with a digit (0–9), which would cause a SyntaxError. Hence we use Point2D and Point3D.
+
+What is Inheritance and Method Overriding (Practical 14)?
+
+Inheritance allows a child class (Point3D) to reuse attributes and methods of a parent class (Point2D).
+
+Method Overriding occurs when the child class defines a method with the exact same name (distance) as the parent class to provide a specialized implementation (3D Euclidean distance instead of 2D).
+
+What does super() do in Point3D.__init__?
+
+super() returns a temporary object of the parent class (Point2D), allowing us to call Point2D.__init__(x, y) without hardcoding the parent class name.
+
+Unit 5: File & Exception Handling (Practicals 9 & 15)
+Why is using the with open(...) as f: statement preferred over f = open(...)?
+
+with acts as a context manager that guarantees the file is automatically closed as soon as the block exits—even if an exception occurs—preventing resource leaks or data corruption.
+
+Differentiate between read(), readline(), and readlines().
+
+read() returns the entire file content as a single string.
+
+readline() reads one line at a time as a string.
+
+readlines() reads all lines and returns them as a list of strings.
+
+In Practical 9, what does f.seek(0) do?
+
+After f.read() reaches the end of the file (EOF), the file pointer is at the end. f.seek(0) resets the file cursor back to the beginning (byte offset 0) so it can be read again.
+
+What is the difference between a Syntax Error and an Exception?
+
+A Syntax Error occurs during parsing before execution begins due to invalid Python grammar.
+
+An Exception occurs during runtime when syntactically valid code encounters an error (e.g., ZeroDivisionError, FileNotFoundError, ValueError).
+
+Explain the purpose of try, except, else, and finally blocks.
+
+try: Contains code that might raise an exception.
+
+except: Catches and handles specific exceptions if they occur.
+
+else: Executes only if no exception was raised in the try block.
+
+finally: Always executes (whether an exception occurred or not), typically used for cleanup tasks.
+
+How do you create and trigger a custom exception (Practical 15)?
+
+Define a new class inheriting from Python's built-in Exception class (class InvalidNameError(Exception): pass), and trigger it using the raise keyword when invalid input is detected.
