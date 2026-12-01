@@ -1,0 +1,9 @@
+from math import pow
+
+n = 5
+dict = {}
+
+for i in range(1, n+1):
+    dict[i] = int(pow(i, 3))
+
+print(dict)
